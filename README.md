@@ -1,3 +1,3 @@
 # Swalih Ahamed Valiyakath
 
-Personal academic website. Live at https://sw4lih-av.github.io
+Personal academic website. Live at https://swalih-ahamed-valiyakath.github.io
