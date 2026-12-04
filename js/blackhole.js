@@ -1,173 +1,174 @@
-/* Black hole with an orbiting accretion disk, gravitational lensing arcs,
-   a photon ring and a background starfield. Plain canvas 2D, no libraries. */
+/* ASCII black hole: an orbiting accretion disk, gravitational lensing arcs,
+   a photon ring and a starfield, all rendered as monospace characters.
+   Particles are simulated in pixel space, splatted into a character grid,
+   and each cell's brightness picks a glyph from a density ramp. */
 (function () {
   const stars = document.getElementById('stars');
-  const disk = document.getElementById('blackhole');
-  if (!stars || !disk) return;
+  const canvas = document.getElementById('blackhole');
+  if (!stars || !canvas) return;
 
   const sctx = stars.getContext('2d');
-  const ctx = disk.getContext('2d');
+  const ctx = canvas.getContext('2d');
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  let W, H, DPR, cx, cy, R, tilt = 0.24, targetTilt = 0.24;
-  let particles = [];
-  const mouse = { x: 0, y: 0 };
+  const RAMP = ' .,:;-=+*#%@';
+  const LEVELS = RAMP.length - 1;
+  const FONT = '"JetBrains Mono", ui-monospace, monospace';
 
-  function rand(a, b) { return a + Math.random() * (b - a); }
+  let W, H, DPR, cx, cy, R, fs, cw, ch, cols, rows;
+  let buf, shadowMask, photonRing;
+  let tilt = 0.24, targetTilt = 0.24;
+  let particles = [];
+
+  const rand = (a, b) => a + Math.random() * (b - a);
 
   function resize() {
     DPR = Math.min(window.devicePixelRatio || 1, 2);
-    W = disk.clientWidth;
-    H = disk.clientHeight;
-    for (const c of [stars, disk]) {
+    W = canvas.clientWidth;
+    H = canvas.clientHeight;
+    for (const c of [stars, canvas]) {
       c.width = W * DPR;
       c.height = H * DPR;
     }
     sctx.setTransform(DPR, 0, 0, DPR, 0, 0);
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+
+    const mobile = W < 700;
+    fs = mobile ? 8 : 10;           // glyph size in px
+    cw = fs * 0.62;                 // cell width
+    ch = fs * 1.05;                 // cell height
+    cols = Math.ceil(W / cw);
+    rows = Math.ceil(H / ch);
+    buf = new Float32Array(cols * rows);
+
+    // Fit the hole into the space between the nav and the hero text:
+    // the lensed arc reaches ~2R above centre; the faint outer disk may dip behind the name.
+    const content = document.querySelector('.hero-content');
+    const heroTop = canvas.getBoundingClientRect().top;
+    const textTop = content ? content.getBoundingClientRect().top - heroTop : H * 0.6;
+    const navH = mobile ? 64 : 72;
+    R = Math.max(30, Math.min((textTop - navH + 4) / 3.4, W * (mobile ? 0.16 : 0.14)));
     cx = W / 2;
-    cy = H * (W < 700 ? 0.27 : 0.42);
-    R = Math.min(W, H) * (W < 700 ? 0.085 : 0.075);
+    cy = navH + 2.0 * R + Math.max(0, (textTop - navH + 4 - 3.4 * R) / 2);
+
+    // cells covered by the event-horizon shadow, and the photon ring around it
+    shadowMask = new Uint8Array(cols * rows);
+    photonRing = new Float32Array(cols * rows);
+    for (let j = 0; j < rows; j++) {
+      for (let i = 0; i < cols; i++) {
+        const d = Math.hypot(i * cw + cw / 2 - cx, j * ch + ch / 2 - cy);
+        const k = j * cols + i;
+        if (d < R) shadowMask[k] = 1;
+        const t = (d - R * 1.04) / (R * 0.07);
+        photonRing[k] = Math.exp(-t * t) * 0.9;
+      }
+    }
+
     drawStars();
     initParticles();
   }
 
   function drawStars() {
     sctx.clearRect(0, 0, W, H);
-    const n = Math.floor((W * H) / 2200);
-    for (let i = 0; i < n; i++) {
-      const x = Math.random() * W;
-      const y = Math.random() * H;
-      // stars near the hole are pushed outward (weak lensing look)
-      const dx = x - cx, dy = y - cy;
-      const d = Math.hypot(dx, dy) || 1;
+    sctx.font = `${fs}px ${FONT}`;
+    sctx.textBaseline = 'top';
+    const n = Math.floor((W * H) / 3200);
+    const glyphs = ['.', '.', '.', '·', '+', '*'];
+    for (let s = 0; s < n; s++) {
+      let x = Math.random() * W, y = Math.random() * H;
+      // push stars away from the hole (weak lensing)
+      const dx = x - cx, dy = y - cy, d = Math.hypot(dx, dy) || 1;
       const push = (R * R * 2.2) / d;
-      const sx = x + (dx / d) * push;
-      const sy = y + (dy / d) * push;
-      const s = Math.random() < 0.06 ? rand(1, 1.8) : rand(0.3, 0.9);
-      const tint = Math.random();
-      sctx.fillStyle = tint < 0.15 ? 'rgba(180,200,255,' : tint < 0.25 ? 'rgba(255,220,190,' : 'rgba(255,255,255,';
-      sctx.fillStyle += rand(0.35, 0.95).toFixed(2) + ')';
-      sctx.beginPath();
-      sctx.arc(sx, sy, s, 0, Math.PI * 2);
-      sctx.fill();
+      x += (dx / d) * push;
+      y += (dy / d) * push;
+      if (Math.hypot(x - cx, y - cy) < R * 1.3) continue;
+      const g = glyphs[Math.floor(Math.random() * glyphs.length)];
+      sctx.fillStyle = `rgba(255,255,255,${rand(0.15, g === '.' ? 0.5 : 0.8).toFixed(2)})`;
+      // snap to the grid so stars line up with the disk characters
+      sctx.fillText(g, Math.floor(x / cw) * cw, Math.floor(y / ch) * ch);
     }
   }
 
   function makeParticle(outer) {
-    const rMin = R * 1.55, rMax = R * 5.2;
-    // bias toward the inner disk
-    const t = Math.pow(Math.random(), 2.0);
-    const r = outer ? rand(rMax * 0.85, rMax) : rMin + t * (rMax - rMin);
+    const rMin = R * 1.55, rMax = R * 5;
+    const t = Math.pow(Math.random(), 2);
     return {
-      r,
+      r: outer ? rand(rMax * 0.85, rMax) : rMin + t * (rMax - rMin),
       a: Math.random() * Math.PI * 2,
-      size: rand(0.5, 1.6),
-      drift: rand(0.0008, 0.004),     // slow spiral inward
-      jitter: rand(-1, 1) * R * 0.03, // disk thickness
+      w: rand(0.6, 1.2),               // brightness weight
+      drift: rand(0.0008, 0.004),      // slow spiral inward
+      jitter: rand(-1, 1) * R * 0.035, // disk thickness
     };
   }
 
   function initParticles() {
-    const count = W < 700 ? 1400 : 2600;
+    const count = W < 700 ? 1800 : 3600;
     particles = [];
     for (let i = 0; i < count; i++) particles.push(makeParticle(false));
   }
 
-  // temperature-like colour: inner = white/blue-white, outer = deep orange/red
-  function color(r, boost) {
-    const k = Math.min(1, Math.max(0, (r / R - 1.55) / 3.6));
-    const rC = 255;
-    const gC = Math.round(240 - k * 150);
-    const bC = Math.round(215 - k * 200);
-    const alpha = Math.min(1, (0.95 - k * 0.55) * boost);
-    return `rgba(${rC},${gC},${bC},${alpha.toFixed(3)})`;
-  }
-
-  function project(p) {
-    const cos = Math.cos(p.a), sin = Math.sin(p.a);
-    return {
-      x: cx + p.r * cos,
-      y: cy + p.r * sin * tilt + p.jitter,
-      cos, sin,
-    };
-  }
-
-  function drawParticle(x, y, s, col) {
-    ctx.fillStyle = col;
-    ctx.fillRect(x - s / 2, y - s / 2, s, s);
+  function splat(x, y, v) {
+    const i = Math.floor(x / cw), j = Math.floor(y / ch);
+    if (i < 0 || j < 0 || i >= cols || j >= rows) return;
+    buf[j * cols + i] += v;
   }
 
   function step(dt) {
     const speed = reduceMotion ? 0.15 : 1;
     for (const p of particles) {
-      // Keplerian angular velocity  ω ∝ r^-3/2
-      const w = 2.4 * Math.pow(R / p.r, 1.5);
-      p.a += w * dt * speed;
+      p.a += 2.4 * Math.pow(R / p.r, 1.5) * dt * speed;   // Kepler: ω ∝ r^-3/2
       p.r -= p.drift * R * dt * speed * (R * 2 / p.r);
       if (p.r < R * 1.5) Object.assign(p, makeParticle(true));
     }
   }
 
   function render() {
-    // fade previous frame for short motion trails
-    ctx.globalCompositeOperation = 'destination-out';
-    ctx.fillStyle = 'rgba(0,0,0,0.32)';
-    ctx.fillRect(0, 0, W, H);
-    ctx.globalCompositeOperation = 'lighter';
-
-    // soft glow behind everything
-    const glow = ctx.createRadialGradient(cx, cy, R, cx, cy, R * 6);
-    glow.addColorStop(0, 'rgba(255,140,60,0.05)');
-    glow.addColorStop(1, 'rgba(255,140,60,0)');
-    ctx.fillStyle = glow;
-    ctx.fillRect(cx - R * 6, cy - R * 6, R * 12, R * 12);
+    // decay for short trails
+    for (let k = 0; k < buf.length; k++) buf[k] *= 0.55;
 
     const front = [];
     for (const p of particles) {
-      const q = project(p);
-      // Doppler beaming: the side moving toward us (left, cos<0 going down) is brighter
-      const beam = 0.55 + 0.6 * Math.max(0, -q.cos);
-      if (q.sin < 0) {
-        // far side of the disk
-        drawParticle(q.x, q.y, p.size, color(p.r, beam * 0.8));
-        // lensed image of the far side, bent over the top of the shadow
+      const cos = Math.cos(p.a), sin = Math.sin(p.a);
+      const heat = 1 - Math.min(1, (p.r / R - 1.55) / 3.45) * 0.7;   // inner disk brighter
+      const beam = 0.6 + 0.6 * Math.max(0, -cos);                    // Doppler beaming
+      const v = 0.16 * p.w * heat * beam;
+      const x = cx + p.r * cos;
+      const y = cy + p.r * sin * tilt + p.jitter;
+      const s = Math.sqrt(Math.max(0, 1 - cos * cos));
+      if (sin < 0) {
+        splat(x, y, v * 0.85);
+        // far side of the disk, lensed over the top of the shadow
         const rl = R * 1.12 + (p.r - R * 1.55) * 0.26;
-        const lx = cx + rl * q.cos;
-        const ly = cy - rl * Math.sqrt(Math.max(0, 1 - q.cos * q.cos)) * 0.98;
-        drawParticle(lx, ly, p.size * 0.9, color(p.r, beam * 0.75));
+        splat(cx + rl * cos, cy - rl * s * 0.98, v * 0.8);
       } else {
-        front.push(p, q, beam);
-        // fainter secondary image under the shadow
-        const rl = R * 1.12 + (p.r - R * 1.55) * 0.18;
-        const lx = cx + rl * q.cos;
-        const ly = cy + rl * Math.sqrt(Math.max(0, 1 - q.cos * q.cos)) * 0.98;
-        drawParticle(lx, ly, p.size * 0.7, color(p.r, beam * 0.18));
+        front.push(x, y, v);
+        // faint secondary image under the shadow
+        const rl = R * 1.1 + (p.r - R * 1.55) * 0.16;
+        splat(cx + rl * cos, cy + rl * s * 0.98, v * 0.25);
       }
     }
 
-    // event horizon shadow + photon ring
-    ctx.globalCompositeOperation = 'source-over';
-    ctx.fillStyle = '#000';
-    ctx.beginPath();
-    ctx.arc(cx, cy, R, 0, Math.PI * 2);
-    ctx.fill();
+    // black out the shadow, then lay the near side of the disk across it
+    for (let k = 0; k < buf.length; k++) if (shadowMask[k]) buf[k] = 0;
+    for (let i = 0; i < front.length; i += 3) splat(front[i], front[i + 1], front[i + 2]);
 
-    ctx.globalCompositeOperation = 'lighter';
-    const ring = ctx.createRadialGradient(cx, cy, R * 0.98, cx, cy, R * 1.22);
-    ring.addColorStop(0, 'rgba(255,235,200,0.85)');
-    ring.addColorStop(0.18, 'rgba(255,170,90,0.35)');
-    ring.addColorStop(1, 'rgba(255,120,40,0)');
-    ctx.fillStyle = ring;
-    ctx.beginPath();
-    ctx.arc(cx, cy, R * 1.22, 0, Math.PI * 2);
-    ctx.arc(cx, cy, R * 0.98, 0, Math.PI * 2, true);
-    ctx.fill();
-
-    // near side of the disk passes in front of the shadow
-    for (let i = 0; i < front.length; i += 3) {
-      const p = front[i], q = front[i + 1], beam = front[i + 2];
-      drawParticle(q.x, q.y, p.size * 1.1, color(p.r, beam));
+    // draw glyphs, batched by brightness level
+    ctx.clearRect(0, 0, W, H);
+    ctx.font = `${fs}px ${FONT}`;
+    ctx.textBaseline = 'top';
+    const buckets = Array.from({ length: LEVELS + 1 }, () => []);
+    for (let k = 0; k < buf.length; k++) {
+      const v = buf[k] + (shadowMask[k] ? 0 : photonRing[k]);
+      if (v < 0.05) continue;
+      const lvl = Math.min(LEVELS, 1 + Math.floor(Math.pow(Math.min(v, 1.6) / 1.6, 0.7) * LEVELS));
+      buckets[lvl].push(k);
+    }
+    for (let l = 1; l <= LEVELS; l++) {
+      const list = buckets[l];
+      if (!list.length) continue;
+      ctx.fillStyle = `rgba(255,255,255,${(0.28 + 0.72 * (l / LEVELS)).toFixed(3)})`;
+      const glyph = RAMP[l];
+      for (const k of list) ctx.fillText(glyph, (k % cols) * cw, Math.floor(k / cols) * ch);
     }
   }
 
@@ -182,8 +183,7 @@
   }
 
   window.addEventListener('mousemove', (e) => {
-    mouse.y = e.clientY / window.innerHeight;
-    targetTilt = 0.16 + mouse.y * 0.16;
+    targetTilt = 0.16 + (e.clientY / window.innerHeight) * 0.16;
   });
 
   let rt;
@@ -192,6 +192,10 @@
     rt = setTimeout(resize, 150);
   });
 
-  resize();
-  requestAnimationFrame(loop);
+  // wait for the monospace font so glyph widths match the grid
+  const fontReady = document.fonts ? document.fonts.load(`10px ${FONT}`).catch(() => {}) : Promise.resolve();
+  fontReady.then(() => {
+    resize();
+    requestAnimationFrame((t) => { last = t; loop(t); });
+  });
 })();
