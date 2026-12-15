@@ -257,3 +257,45 @@ details p { margin-top: .9rem; opacity: .85; }
   .reveal { opacity: 1; transform: none; transition: none; }
   .line > span { transition: none; }
 }
+
+/* ---------- HOME: index of rooms ---------- */
+.room-list { list-style: none; border-top: 1px solid currentColor; }
+.room-list a {
+  display: grid; grid-template-columns: 4rem 1fr 1.2fr 3.2rem; align-items: center; gap: 1.5rem;
+  padding: 1.3rem 0; border-bottom: 1px solid rgba(18, 18, 18, .25);
+  transition: padding-left .35s cubic-bezier(.2, .75, .15, 1);
+}
+.room-no { font-family: var(--mono); font-size: 11px; letter-spacing: .16em; opacity: .6; }
+.room-name { font-family: var(--serif); font-weight: 300; font-size: clamp(2rem, 4.6vw, 4rem); line-height: 1; }
+.room-desc { opacity: .7; font-size: .95rem; }
+.room-swatch { width: 2.6rem; height: 2.6rem; border-radius: 50%; padding: 0; min-height: 0; justify-self: end; border: 1px solid rgba(18, 18, 18, .2); transition: transform .35s; }
+.room-list a:hover { padding-left: 1rem; }
+.room-list a:hover .room-name { font-style: italic; }
+.room-list a:hover .room-swatch { transform: scale(1.35); }
+
+/* ---------- PAGES: next-room strip and footer ---------- */
+.next {
+  display: flex; flex-direction: column; gap: .6rem;
+  padding: clamp(3.5rem, 10vh, 6rem) clamp(1.2rem, 6vw, 6rem);
+  min-height: 0; border-top: 1px solid rgba(0, 0, 0, .15);
+}
+.next-title { font-family: var(--serif); font-weight: 300; font-size: clamp(2.8rem, 8vw, 8rem); line-height: 1; transition: padding-left .4s cubic-bezier(.2, .75, .15, 1); }
+.next:hover .next-title { font-style: italic; padding-left: 1.2rem; }
+.site-footer {
+  background: var(--ink); color: var(--cream);
+  padding: 2rem clamp(1.2rem, 6vw, 6rem) 4.5rem;
+  display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem;
+  font-family: var(--mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase;
+}
+.site-footer > span { opacity: .6; }
+.site-footer .footer-eq { font-family: var(--serif); font-size: 1.1rem; font-style: italic; text-transform: none; letter-spacing: 0; }
+a.corner-br { cursor: pointer; }
+a.corner-br:hover { text-decoration: underline; text-underline-offset: 4px; }
+.menu a[aria-current="page"] { font-style: italic; }
+.menu a[aria-current="page"]::after { content: '·'; margin-left: .4rem; opacity: .5; }
+
+@media (max-width: 700px) {
+  .room-list a { grid-template-columns: 2.6rem 1fr 2rem; gap: .2rem 1rem; }
+  .room-desc { grid-column: 2; grid-row: 2; font-size: .88rem; }
+  .room-swatch { grid-column: 3; grid-row: 1 / span 2; width: 1.8rem; height: 1.8rem; }
+}
