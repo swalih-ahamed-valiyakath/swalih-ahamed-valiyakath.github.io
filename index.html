@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=4" />
+  <link rel="stylesheet" href="css/style.css?v=3" />
 </head>
 <body>
 
@@ -23,17 +23,16 @@
   <p class="corner corner-bl" id="caption">Woolsthorpe Manor, 1666</p>
   <p class="corner corner-br" id="scrollHint">Scroll <span aria-hidden="true">↓</span></p>
 
-  <nav class="menu" id="menu" aria-label="Pages">
+  <nav class="menu" id="menu" aria-label="Sections">
     <ol>
-      <li><a href="index.html" aria-current="page"><span>00</span>Home</a></li>
-      <li><a href="about.html"><span>01</span>About</a></li>
-      <li><a href="research.html"><span>02</span>Research</a></li>
-      <li><a href="publications.html"><span>03</span>Publications</a></li>
-      <li><a href="writings.html"><span>04</span>Writings</a></li>
-      <li><a href="education.html"><span>05</span>Education</a></li>
-      <li><a href="skills.html"><span>06</span>Skills</a></li>
-      <li><a href="outreach.html"><span>07</span>Outreach</a></li>
-      <li><a href="contact.html"><span>08</span>Contact</a></li>
+      <li><a href="#about"><span>01</span>About</a></li>
+      <li><a href="#research"><span>02</span>Research</a></li>
+      <li><a href="#publications"><span>03</span>Publications</a></li>
+      <li><a href="#writings"><span>04</span>Writings</a></li>
+      <li><a href="#education"><span>05</span>Education</a></li>
+      <li><a href="#skills"><span>06</span>Skills</a></li>
+      <li><a href="#outreach"><span>07</span>Outreach</a></li>
+      <li><a href="#contact"><span>08</span>Contact</a></li>
     </ol>
   </nav>
 
@@ -189,77 +188,269 @@
         <h1 class="hero-name">Swalih Ahamed <em>Valiyakath</em></h1>
         <p class="hero-sub">Studying black holes, naked singularities, wormholes and the gravitational waves they leave behind.</p>
         <div class="hero-cta">
-          <a href="#rooms" class="btn btn-solid">Enter the gallery</a>
+          <a href="#research" class="btn btn-solid">Explore my research</a>
           <a href="assets/Swalih_A_Valiyakath_CV.pdf" class="btn btn-line" target="_blank" rel="noopener">Download CV</a>
         </div>
       </div>
     </header>
 
-    <!-- ============ ROOMS: links to every page ============ -->
-    <section class="panel panel-cream" id="rooms" data-caption="The rooms">
-      <span class="panel-mark">Index / The rooms</span>
-      <h2 class="panel-title reveal">Walk <em>through</em></h2>
-      <ol class="room-list">
-        <li class="reveal"><a href="about.html">
-          <span class="room-no">01</span>
-          <span class="room-name">About</span>
-          <span class="room-desc">Who I am, and why gravity</span>
-          <span class="room-swatch panel-cream" aria-hidden="true"></span>
-        </a></li>
-        <li class="reveal"><a href="research.html">
-          <span class="room-no">02</span>
-          <span class="room-name">Research</span>
-          <span class="room-desc">Seven projects, from cosmology to naked singularities</span>
-          <span class="room-swatch panel-blue" aria-hidden="true"></span>
-        </a></li>
-        <li class="reveal"><a href="publications.html">
-          <span class="room-no">03</span>
-          <span class="room-name">Publications</span>
-          <span class="room-desc">Papers, preprints and conferences</span>
-          <span class="room-swatch panel-red" aria-hidden="true"></span>
-        </a></li>
-        <li class="reveal"><a href="writings.html">
-          <span class="room-no">04</span>
-          <span class="room-name">Writings</span>
-          <span class="room-desc">Essays and notes on spacetime</span>
-          <span class="room-swatch panel-cream" aria-hidden="true"></span>
-        </a></li>
-        <li class="reveal"><a href="education.html">
-          <span class="room-no">05</span>
-          <span class="room-name">Education</span>
-          <span class="room-desc">IISER Mohali, and before</span>
-          <span class="room-swatch panel-night" aria-hidden="true"></span>
-        </a></li>
-        <li class="reveal"><a href="skills.html">
-          <span class="room-no">06</span>
-          <span class="room-name">Skills</span>
-          <span class="room-desc">Codes, tools and coursework</span>
-          <span class="room-swatch panel-ochre" aria-hidden="true"></span>
-        </a></li>
-        <li class="reveal"><a href="outreach.html">
-          <span class="room-no">07</span>
-          <span class="room-name">Outreach</span>
-          <span class="room-desc">Clubs, volunteering and teaching</span>
-          <span class="room-swatch panel-sky" aria-hidden="true"></span>
-        </a></li>
-        <li class="reveal"><a href="contact.html">
-          <span class="room-no">08</span>
-          <span class="room-name">Contact</span>
-          <span class="room-desc">Email, LinkedIn, GitHub</span>
-          <span class="room-swatch panel-ink" aria-hidden="true"></span>
-        </a></li>
-      </ol>
+    <!-- ============ ABOUT ============ -->
+    <section class="panel panel-cream" id="about" data-caption="01 — About">
+      <span class="panel-mark">01 / About</span>
+      <div class="about-grid">
+        <figure class="exhibit reveal">
+          <div class="frame"><img src="assets/profile.png" alt="Portrait of Swalih Ahamed Valiyakath" /></div>
+          <div class="plinth"><span>Portrait of a physicist, 2026</span></div>
+        </figure>
+        <div>
+          <h2 class="panel-title reveal">Where gravity <em>breaks</em> the rules</h2>
+          <p class="lead reveal">I'm a fifth-year Integrated BS-MS Physics student at the Indian Institute of Science Education and Research (IISER), Mohali.</p>
+          <p class="reveal">I am deeply fascinated by the fundamental role gravity plays in shaping the universe, especially through its extreme manifestations like black holes. I'm drawn to spacetime singularities and the gravitational waves associated with them, sitting right at the intersection of General Relativity and quantum mechanics. I'm also interested in Lorentzian wormholes, another extreme case of Einstein's field equations.</p>
+        </div>
+      </div>
     </section>
 
+    <!-- ============ RESEARCH ============ -->
+    <section class="panel panel-blue" id="research" data-caption="02 — Research">
+      <span class="panel-mark">02 / Research</span>
+      <h2 class="panel-title reveal">Research <em>trajectory</em></h2>
+
+      <div class="works">
+        <article class="work reveal">
+          <div class="work-meta"><span>Aug 2026 — Ongoing</span><span>Master's thesis</span></div>
+          <div class="work-body">
+            <h3>Degeneracies in rotating naked singularities &amp; black hole models</h3>
+            <p class="work-place">International Centre for Space and Cosmology, Ahmedabad · with Prof. Pankaj S. Joshi</p>
+            <ul>
+              <li>Using the Azreg-Aïnou and ACKN (Kocherlakota et al.) algorithms to build rotating Joshi–Malafarina–Narayan (JMN) naked singularity models, and comparing their degeneracies with Kerr black holes using the Konoplya–Rezzolla–Zhidenko (KRZ) continued-fraction parameterisation.</li>
+              <li>Collaborating with the Space Applications Centre, ISRO, on ray-traced images of spacetime models with shadows to build a catalogue of alternatives to black holes at galactic centres.</li>
+              <li>Investigating mass functions of perfect-fluid JMN naked singularities that exhibit shadows.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="work reveal">
+          <div class="work-meta"><span>May 2026 — Ongoing</span></div>
+          <div class="work-body">
+            <h3>Magnetohydrodynamic simulations of wormhole accretion</h3>
+            <p class="work-place">Nicolaus Copernicus Astronomical Center (CAMK), Warsaw · with Prof. Włodzimierz Kluźniak &amp; Dr. Miljenko Čemeljić</p>
+            <ul>
+              <li>Developed a <strong>PLUTO</strong> setup for MHD simulation of a Newtonian wormhole and the Rayleigh–Taylor instability in collapsing matter, with theoretical and observational analysis.</li>
+              <li>Gained introductory experience with the <strong>KORAL</strong> GRMHD code developed at CAMK.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="work reveal">
+          <div class="work-meta"><span>May 2025 — Ongoing</span></div>
+          <div class="work-body">
+            <h3>Singularities in General Relativity</h3>
+            <p class="work-place">IISER Mohali · with Dr. Kinjalk Lochan</p>
+            <ul>
+              <li>Theoretical study of black hole singularities and spacetime structure; singularity theorems with emphasis on <strong>Penrose's theorem</strong>, geodesic incompleteness and trapped surfaces.</li>
+              <li>Studied the <strong>Raychaudhuri equation</strong> and focusing of geodesic congruences: how energy conditions and expansion, shear and rotation guarantee convergence of causal geodesics.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="work reveal">
+          <div class="work-meta"><span>Aug 2025</span><span>Course project</span></div>
+          <div class="work-body">
+            <h3>Machine learning for event classification in high-energy physics</h3>
+            <p class="work-place">IISER Mohali</p>
+            <ul>
+              <li>Built Decision Tree, Random Forest, XGBoost and FastBDT models to classify five particle event types from simulated Belle II detector data.</li>
+              <li>Interpreted predictions with explainable-AI methods (SHAP and LIME).</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="work reveal">
+          <div class="work-meta"><span>May — Jul 2024</span></div>
+          <div class="work-body">
+            <h3>General relativistic effects in astrophysical phenomena</h3>
+            <p class="work-place">Indian Institute of Technology, Kanpur · with Prof. Tapobrata Sarkar</p>
+            <ul>
+              <li>Reviewed general relativistic effects in black hole physics, studying Schwarzschild and Kerr solutions of Einstein's field equations.</li>
+              <li>Explored tidal stress and orbital dynamics around Kerr black holes using Fermi Normal Coordinates for equatorial and non-equatorial orbits.</li>
+              <li>Used Mathematica to analyse tidal stress, effective potentials and geodesic equations.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="work reveal">
+          <div class="work-meta"><span>Jun — Aug 2023</span></div>
+          <div class="work-body">
+            <h3>Dynamic models of the universe and their simulations</h3>
+            <p class="work-place">IISER Mohali · with Dr. Harvinder Kaur Jassal</p>
+            <ul>
+              <li>Numerical simulations of dynamic cosmological models (FLRW) in Python, visualising the evolution of the universe for different energy-density parameters.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="work reveal">
+          <div class="work-meta"><span>Apr 2023</span><span>Reading project</span></div>
+          <div class="work-body">
+            <h3>Fundamentals of intergalactic physics and cosmology</h3>
+            <p class="work-place">IISER Mohali · with Dr. Harvinder Kaur Jassal</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ PUBLICATIONS ============ -->
+    <section class="panel panel-red" id="publications" data-caption="03 — Publications">
+      <span class="panel-mark">03 / Publications</span>
+      <h2 class="panel-title reveal">Papers &amp; <em>preprints</em></h2>
+      <div class="pubs">
+        <a class="pub reveal" href="https://arxiv.org/abs/2611.33488" target="_blank" rel="noopener">
+          <span class="mono">arXiv:2611.33488</span>
+          <h3>Quantum Noise-Limited Terahertz Interferometry for Distinguishing Ultra-Compact Supermassive Galactic Objects</h3>
+          <span class="mono">Read on arXiv →</span>
+        </a>
+        <div class="pub reveal">
+          <span class="mono">In preparation</span>
+          <h3>Analytical model for accretion onto wormholes</h3>
+          <span class="mono">Pre-submission stage</span>
+        </div>
+      </div>
+
+      <h3 class="sub-title reveal">Conferences &amp; workshops</h3>
+      <div class="cols two">
+        <div class="item reveal">
+          <span class="mono">2026</span>
+          <h4>Frontiers in Gravity (FroG 2026)</h4>
+          <p>Volunteered and participated in the conference and workshop at IISER Mohali on recent developments in gravitational physics.</p>
+        </div>
+        <div class="item reveal">
+          <span class="mono">2025</span>
+          <h4>Quantum Foundations, Technology &amp; Applications (QFTA 2025)</h4>
+          <p>Talks and workshops at IISER Mohali on quantum measurement, entanglement, metrology, sensing, cryptography and key distribution.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ WRITINGS ============ -->
+    <section class="panel panel-cream" id="writings" data-caption="04 — Writings">
+      <span class="panel-mark">04 / Writings</span>
+      <h2 class="panel-title reveal">Notes from the <em>edge</em></h2>
+      <p class="lead reveal">Essays, explainers and notes on gravity, spacetime and physics.</p>
+      <div class="writings">
+        <!-- To add a piece, copy this block and fill in the details:
+        <a class="writing reveal" href="LINK" target="_blank" rel="noopener">
+          <span class="mono">Month YYYY · Essay</span>
+          <h3>Title</h3>
+          <p>One or two sentence summary.</p>
+        </a>
+        -->
+        <div class="writing writing-empty reveal">
+          <span class="mono">Coming soon</span>
+          <h3>First pieces are on their way</h3>
+          <p>Writing on black holes, singularities and the strange corners of spacetime will appear here.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ EDUCATION ============ -->
+    <section class="panel panel-night" id="education" data-caption="05 — Education">
+      <span class="panel-mark">05 / Education</span>
+      <h2 class="panel-title reveal">Education &amp; <em>honours</em></h2>
+      <div class="cols three">
+        <div class="item reveal">
+          <span class="mono">2022 — 2027</span>
+          <h4>IISER Mohali</h4>
+          <p>Integrated Master of Science (BS-MS), Physics Major. Currently in the fifth year.</p>
+        </div>
+        <div class="item reveal">
+          <span class="mono">2021</span>
+          <h4>Rahmania Higher Secondary School, Kozhikode</h4>
+          <p>Kerala Board of Higher Secondary Education, <strong>99.42%</strong>. Subject topper in Physics, Mathematics, Chemistry and Computer Science.</p>
+        </div>
+        <div class="item reveal">
+          <span class="mono">2019</span>
+          <h4>MES Central School, Pavangad</h4>
+          <p>CBSE, <strong>95.3%</strong>. Subject topper in Mathematics.</p>
+        </div>
+      </div>
+      <div class="award reveal">
+        <span class="mono">Award · 2023</span>
+        <h3>Prathibha Scholarship Scholar</h3>
+        <p>Kerala State Council for Science, Technology and Environment</p>
+      </div>
+    </section>
+
+    <!-- ============ SKILLS ============ -->
+    <section class="panel panel-ochre" id="skills" data-caption="06 — Skills">
+      <span class="panel-mark">06 / Skills &amp; Coursework</span>
+      <h2 class="panel-title reveal">Tools of the <em>trade</em></h2>
+      <div class="cols two">
+        <div class="item reveal">
+          <h4>Programming &amp; computation</h4>
+          <p>Python · C++ · Wolfram Mathematica · Bash · LaTeX</p>
+        </div>
+        <div class="item reveal">
+          <h4>Simulation codes</h4>
+          <p>PLUTO (MHD) · KORAL (GRMHD) · Ray tracing</p>
+        </div>
+        <div class="item reveal">
+          <h4>Machine learning</h4>
+          <p>Scikit-learn · Pandas · NumPy · Matplotlib · XGBoost · Random Forest · MLP</p>
+        </div>
+        <div class="item reveal">
+          <h4>Languages</h4>
+          <p>English · Hindi · Malayalam · Tamil</p>
+        </div>
+      </div>
+      <div class="coursework reveal">
+        <details>
+          <summary>Physics coursework</summary>
+          <p>Gravitation and Cosmology · Classical Mechanics · Classical Electrodynamics · Introduction to Astrophysics and Astronomy · Waves and Optics · Mathematical Methods for Physicists · Advanced Quantum Mechanics · Statistical Mechanics · Non-Linear Dynamics and Chaos · Nuclear and Molecular Physics · Atomic Physics · Solid State Physics · Statistical Physics of Fields · Quantum Field Theory and Entanglement</p>
+        </details>
+        <details>
+          <summary>Mathematics coursework</summary>
+          <p>Group Theory · Linear Algebra · Real Analysis · Differential Geometry · Number Theory and Cryptography · Probability and Statistics · Introduction to Data Sciences and Machine Learning</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- ============ OUTREACH ============ -->
+    <section class="panel panel-sky" id="outreach" data-caption="07 — Outreach">
+      <span class="panel-mark">07 / Beyond research</span>
+      <h2 class="panel-title reveal">Outreach &amp; <em>community</em></h2>
+      <ul class="list">
+        <li class="reveal"><strong>Convener, Phi@i</strong><span>The Physics Club of IISER Mohali</span></li>
+        <li class="reveal"><strong>Outreach volunteer, IUCAA CARD '26</strong><span>Space outreach for grade 9–10 students at PM-SHRI JNV, Ahmedabad</span></li>
+        <li class="reveal"><strong>Coordinator, Physics Dept. · Foundation Day '23 &amp; '24</strong><span>Demonstrated experiments at IISER Mohali's annual science outreach</span></li>
+        <li class="reveal"><strong>Outreach volunteer, National Space Day '25</strong><span>Annual outreach event for school students</span></li>
+        <li class="reveal"><strong>Organising member, TATTVA</strong><span>National-level inter-college science competition</span></li>
+        <li class="reveal"><strong>Panel member, RISE initiative</strong><span>Student-led multidisciplinary dialogue and action</span></li>
+        <li class="reveal"><strong>Active member, Astronomy Club</strong><span>IISER Mohali</span></li>
+        <li class="reveal"><strong>Track &amp; field, 100 m / 200 m sprints</strong><span>IISER Mohali contingent, Inter-IISER Sports Meet</span></li>
+        <li class="reveal"><strong>Online tutor</strong><span>Oxford AQA A-levels and CBSE grade 12, via Toppers e-Learn</span></li>
+      </ul>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="panel panel-ink" id="contact" data-caption="08 — Contact">
+      <span class="panel-mark">08 / Contact</span>
+      <h2 class="panel-title reveal">Let's talk <em>gravity</em></h2>
+      <p class="lead reveal">Open to research collaborations, PhD opportunities and conversations about the strange corners of spacetime.</p>
+      <ul class="contact-list reveal">
+        <li><span class="mono">Email</span><a href="mailto:swalihahamed10@gmail.com">swalihahamed10@gmail.com</a></li>
+        <li><span class="mono">Institute</span><a href="mailto:ms22132@iisermohali.ac.in">ms22132@iisermohali.ac.in</a></li>
+        <li><span class="mono">LinkedIn</span><a href="https://www.linkedin.com/in/swalih-valiyakath-673488238/" target="_blank" rel="noopener">swalih-valiyakath</a></li>
+        <li><span class="mono">GitHub</span><a href="https://github.com/swalih-ahamed-valiyakath" target="_blank" rel="noopener">swalih-ahamed-valiyakath</a></li>
+      </ul>
+      <footer class="footer">
+        <span>© <span id="year">2026</span> Swalih Ahamed Valiyakath · Kerala, India</span>
+        <span class="footer-eq">G<sub>μν</sub> + Λg<sub>μν</sub> = 8πG T<sub>μν</sub> / c<sup>4</sup></span>
+      </footer>
+    </section>
   </main>
 
-  <footer class="site-footer">
-    <span>© <span id="year">2026</span> Swalih Ahamed Valiyakath · Kerala, India</span>
-    <span class="footer-eq">G<sub>μν</sub> + Λg<sub>μν</sub> = 8πG T<sub>μν</sub> / c<sup>4</sup></span>
-  </footer>
-
-  <script src="js/story.js?v=4"></script>
-  <script src="js/blackhole.js?v=4"></script>
-  <script src="js/main.js?v=4"></script>
+  <script src="js/story.js?v=3"></script>
+  <script src="js/blackhole.js?v=3"></script>
+  <script src="js/main.js?v=3"></script>
 </body>
 </html>

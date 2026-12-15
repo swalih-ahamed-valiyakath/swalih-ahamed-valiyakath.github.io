@@ -32,16 +32,14 @@
     });
 
     // caption = the section covering the middle of the screen
-    if (captioned.length) {
-      let current = captioned[0];
-      for (const el of captioned) {
-        if (el.getBoundingClientRect().top <= h * 0.5) current = el;
-      }
-      const text = current.dataset.caption;
-      if (caption.textContent !== text) caption.textContent = text;
+    let current = captioned[0];
+    for (const el of captioned) {
+      if (el.getBoundingClientRect().top <= h * 0.5) current = el;
     }
+    const text = current.dataset.caption;
+    if (caption.textContent !== text) caption.textContent = text;
 
-    if (hint) hint.style.opacity = window.scrollY > h * 0.5 ? '0' : '1';
+    hint.style.opacity = window.scrollY > h * 0.5 ? '0' : '1';
   };
   const onScroll = () => {
     if (!ticking) { ticking = true; requestAnimationFrame(update); }
