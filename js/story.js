@@ -33,22 +33,18 @@
   const fallApple = $('#fallApple');
   const head = $('#newtonHead');
   const impact = $('#impact');
-  const equation = $('#equation');
   const A0 = { x: 425, y: 336 };   // hanging
   const HIT = { x: 424, y: 486 };  // top of the wig (figure is scaled 1.25×)
   const LAND = { x: 158, y: 678 }; // on the grass, past his feet
 
-  // On tall screens the scene is cropped to the tree, so the moon and the
-  // equation move up into the open sky above it.
+  // On tall screens the scene is cropped to the tree, so the moon moves up
+  // into the open sky above it.
   const moon = $('#moon');
   let portrait = null;
   function layoutPortrait(isPortrait) {
     if (isPortrait === portrait) return;
     portrait = isPortrait;
     moon.setAttribute('transform', isPortrait ? 'translate(560 -700)' : '');
-    equation.setAttribute('x', isPortrait ? 440 : 535);
-    equation.setAttribute('y', isPortrait ? -110 : 560);
-    equation.setAttribute('text-anchor', isPortrait ? 'middle' : 'start');
   }
 
   function newton(p, time) {
@@ -73,9 +69,6 @@
     const tilt = p > 0.42 && p < 0.52 ? Math.sin(k * Math.PI) * 9 : 0;
     head.setAttribute('transform', `rotate(${tilt.toFixed(2)} 432 600)`);
     impact.setAttribute('opacity', p > 0.42 && p < 0.5 ? (1 - (p - 0.42) / 0.08).toFixed(2) : 0);
-
-    const eqIn = clamp((p - 0.5) / 0.06), eqOut = clamp((p - 0.76) / 0.05);
-    equation.setAttribute('opacity', (eqIn * (1 - eqOut)).toFixed(2));
 
     // finally, zoom into the fallen apple until it fills the screen.
     // The viewBox always matches the screen's aspect ratio, so nothing jumps.
