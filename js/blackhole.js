@@ -177,8 +177,12 @@
     const dt = Math.min(0.05, (now - last) / 1000);
     last = now;
     tilt += (targetTilt - tilt) * 0.04;
-    step(dt);
-    render();
+    // only animate while the hero is on screen
+    const r = canvas.getBoundingClientRect();
+    if (r.bottom > 0 && r.top < window.innerHeight) {
+      step(dt);
+      render();
+    }
     requestAnimationFrame(loop);
   }
 
